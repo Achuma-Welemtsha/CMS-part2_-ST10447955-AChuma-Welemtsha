@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Contract Monthly Claim System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        /* Improved Dark Mode Variables */
+        :root {
+            --bg-color: #e6e9ef;
+            --text-color: #2b2b2b;
+            --card-bg: #e6e9ef;
+            --shadow-light: #ffffff;
+            --shadow-dark: #c8cdd7;
+            --accent-color: #4a6cf7;
+            --accent-hover: #3b5be3;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+            --table-header-bg: #4a6cf7;
+            --table-header-text: white;
+            --table-even-row: rgba(0, 0, 0, 0.03);
+            --table-hover: rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode {
+            --bg-color: #1e1e1e;
+            --text-color: #f0f0f0;
+            --card-bg: #2b2b2b;
+            --shadow-light: #343434;
+            --shadow-dark: #222222;
+            --accent-color: #5d7bfb;
+            --accent-hover: #4a6cf7;
+            --table-header-bg: #5d7bfb;
+            --table-header-text: white;
+            --table-even-row: rgba(255, 255, 255, 0.03);
+            --table-hover: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Base Styles */
+        body {
+            margin-bottom: 60px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Header Styles */
+        .header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--shadow-dark);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-button {
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+            .back-button:hover {
+                box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+                text-decoration: none;
+                color: var(--text-color);
+            }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
+            background: var(--danger-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+            transition: all 0.3s;
+        }
+
+            .logout-button:hover {
+                background: #d32f2f;
+                box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+            }
+
+        .theme-toggle {
+            cursor: pointer;
+            width: 60px;
+            height: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+        }
+
+        .toggle-circle {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            transition: left 0.3s;
+        }
+
+        .light .toggle-circle {
+            left: 5px;
+        }
+
+        .dark-mode .toggle-circle {
+            left: 31px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-color);
+        }
+
+        /* Ensure all text elements use the correct color */
+        p, span, div, td, th, label {
+            color: var(--text-color);
+        }
+
+        /* Bootstrap badge overrides for dark mode */
+        .badge {
+            color: white !important;
+        }
+
+        .bg-warning {
+            background-color: var(--warning-color) !important;
+        }
+
+        .bg-info {
+            background-color: var(--accent-color) !important;
+        }
+
+        .bg-success {
+            background-color: var(--success-color) !important;
+        }
+
+        .bg-danger {
+            background-color: var(--danger-color) !important;
+        }
+
+        .bg-secondary {
+            background-color: #6c757d !important;
+        }
+
+        /* Alert styles */
+        .alert {
+            border-radius: 12px;
+            box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+        }
+
+
+        {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        }
+        }
+
+        }
+
+        {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .header-controls {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-buttons {
+            order: 2;
+        }
+
+        .theme-toggle {
+            order: 1;
+        }
+
+        }
+    </style>
+    <script>
+        // Immediately set theme to prevent flickering
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.classList.add(savedTheme);
+        })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Contract Monthly Claim System</h1>
+                <div class="header-controls">
+                    @if (User?.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="nav-buttons">
+                            <a href="javascript:history.back()" class="back-button">← Back</a>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                                <button type="submit" class="logout-button">Logout (@User.Identity?.Name)</button>
+                            </form>
+                        </div>
+                    }
+                    <div class="theme-toggle" id="themeToggle">
+                        <div class="toggle-circle"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+
+            // Set initial theme based on saved preference or system preference
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            let currentTheme = savedTheme || (systemPrefersDark ? 'dark-mode' : 'light');
+            html.classList.add(currentTheme);
+
+            themeToggle.addEventListener('click', () => {
+                if (html.classList.contains('light')) {
+                    html.classList.remove('light');
+                    html.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark-mode');
+                } else {
+                    html.classList.remove('dark-mode');
+                    html.classList.add('light');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

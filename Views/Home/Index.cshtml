@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Contract Monthly Claim System";
+}
+
+<div id="homeDashboard">
+    <div class="welcome-section">
+        <h1>Welcome to Contract Monthly Claim System</h1>
+        <p>Please select your role to continue.</p>
+    </div>
+
+    <div class="role-selection">
+        <div class="role-card" onclick="location.href='@Url.Action("Index", "Lecturer")'">
+            <div class="role-icon">👨‍🏫</div>
+            <h3 class="role-title">Lecturer</h3>
+            <p class="role-description">Submit claims, track status, and upload supporting documents</p>
+            <button class="btn btn-primary">Select Role</button>
+        </div>
+
+        <div class="role-card" onclick="location.href='@Url.Action("Index", "Coordinator")'">
+            <div class="role-icon">👔</div>
+            <h3 class="role-title">Coordinator</h3>
+            <p class="role-description">Review, approve or reject claims submitted by lecturers</p>
+            <button class="btn btn-primary">Select Role</button>
+        </div>
+
+        <div class="role-card" onclick="location.href='@Url.Action("Index", "Manager")'">
+            <div class="role-icon">👤</div>
+            <h3 class="role-title">Manager</h3>
+            <p class="role-description">Final approval of claims and generate reports</p>
+            <button class="btn btn-primary">Select Role</button>
+        </div>
+    </div>
+</div>
